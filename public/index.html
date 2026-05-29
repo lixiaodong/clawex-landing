@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#050a12">
+<meta name="description" content="ClawEx — 跨交易所 Delta-Neutral 套利驾驶舱。一个面板托管 Binance/OKX/Bybit/Hyperliquid，资金费率套利、基差套利，不赌方向。">
+<title>ClawEx · 跨交易所 Delta-Neutral 套利驾驶舱</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<meta property="og:title" content="ClawEx · 跨交易所 Delta-Neutral 套利">
+<meta property="og:description" content="一个面板，托管 Binance · OKX · Bybit · Hyperliquid。资金费率套利、基差套利，不赌方向。">
+<meta property="og:type" content="website">
+</head>
+<body>
+<div class="bg-layer"></div>
+
+<header>
+  <a href="/" class="logo">
+    <span class="logo-icon">⚡</span>
+    <span>Claw<em>Ex</em></span>
+  </a>
+  <nav>
+    <a href="#strategies">策略</a>
+    <a href="#security">安全</a>
+    <a href="#pricing">定价</a>
+    <a href="#waitlist" class="btn-pill">预付 $99 锁名额</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">
+    <span class="dot"></span> 内测招募中 · 仅放出 100 个名额
+  </div>
+  <h1>
+    跨交易所 <span class="grad">Delta-Neutral</span><br>
+    套利驾驶舱
+  </h1>
+  <p class="lead">
+    一个面板，托管 Binance · OKX · Bybit · Hyperliquid。<br>
+    资金费率套利 / 基差套利 / 跨所对冲，<strong>不赌方向、只赚价差</strong>。
+  </p>
+  <div class="hero-cta">
+    <a href="#waitlist" class="btn btn-primary">预付 $99 锁定首批名额 →</a>
+    <a href="#waitlist-free" class="btn btn-ghost">仅留邮箱，到日通知</a>
+  </div>
+  <ul class="hero-bullets">
+    <li>✓ API Key 仅授权交易、强制禁用提币</li>
+    <li>✓ AWS KMS 加密 + 服务器 IP 白名单 + 全审计日志</li>
+    <li>✓ 不构成投资建议 · 历史表现不代表未来收益</li>
+  </ul>
+</section>
+
+<!-- VALUE PROPS -->
+<section class="cards">
+  <div class="card">
+    <div class="ico">🔗</div>
+    <h3>跨所统一执行</h3>
+    <p>不用在 5 个 App 之间切换。一个面板看全部仓位、资金费率、未实现盈亏，订单一键路由到费率最优的交易所。</p>
+  </div>
+  <div class="card">
+    <div class="ico">🧮</div>
+    <h3>Delta-Neutral 策略库</h3>
+    <p>内置资金费率套利、基差套利、跨所价差套利 3 个经过 18 个月历史数据回测的策略。年化区间 8–18%（BTC/ETH 主流币测算）。</p>
+  </div>
+  <div class="card">
+    <div class="ico">🔐</div>
+    <h3>企业级 API 托管</h3>
+    <p>AWS KMS 信封加密 + 每用户独立密钥 + 强制"仅交易、禁提币"权限校验。被脱库也无法转走一分钱。</p>
+  </div>
+</section>
+
+<!-- STRATEGIES -->
+<section id="strategies" class="section">
+  <div class="section-head">
+    <h2>3 个真实跑得出收益的策略</h2>
+    <p>没有"AI 预测涨跌"。预测涨跌是赌博——我们做的是数学。</p>
+  </div>
+  <div class="strat-grid">
+    <div class="strat">
+      <div class="strat-num">01</div>
+      <h4>资金费率套利</h4>
+      <div class="strat-apr">年化 <span class="num">8–15%</span></div>
+      <p>现货买入 + 永续合约做空。Delta 中性，收益来自永续合约的资金费率结算。多所比价取最优。</p>
+    </div>
+    <div class="strat">
+      <div class="strat-num">02</div>
+      <h4>跨所基差套利</h4>
+      <div class="strat-apr">年化 <span class="num">6–12%</span></div>
+      <p>同币对在不同交易所/不同合约的价差套利。统计回归 + 价差通道触发开平仓。</p>
+    </div>
+    <div class="strat">
+      <div class="strat-num">03</div>
+      <h4>主流币现货网格</h4>
+      <div class="strat-apr">震荡市 <span class="num">15–30%</span></div>
+      <p>BTC/ETH 等高波动主流币震荡区间内的网格策略。单边趋势市会回撤，已内置止损与暂停条件。</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY (反套路) -->
+<section id="security" class="section dark">
+  <div class="section-head">
+    <h2>我们不会做的事，我们也写清楚</h2>
+    <p>同行不敢写的，我们写在最显眼的地方。</p>
+  </div>
+  <div class="two-col">
+    <div class="block bad">
+      <h3>✗ 我们不承诺</h3>
+      <ul>
+        <li>不承诺你能赚多少 — 套利收益取决于市场环境</li>
+        <li>不是"AI 预测涨跌神器" — 预测涨跌是赌博</li>
+        <li>不托管你的本金 — 资金永远在你交易所账户</li>
+        <li>不躲监管 — 不服务美国 / 中国大陆居民</li>
+      </ul>
+    </div>
+    <div class="block good">
+      <h3>✓ 我们承诺</h3>
+      <ul>
+        <li>每月公开真实策略净值曲线（含回撤）</li>
+        <li>失效策略 30 天内主动下架并退款</li>
+        <li>关键风控逻辑开源可审计</li>
+        <li>API Key 加密方案 + 第三方安全审计报告公开</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="section">
+  <div class="section-head">
+    <h2>定价</h2>
+    <p>内测期间预付 $99 = Pro 首年 8 折 + 创始人直通 TG。</p>
+  </div>
+  <div class="price-grid">
+    <div class="price">
+      <div class="price-name">Starter</div>
+      <div class="price-amt">免费</div>
+      <ul>
+        <li>1 个策略</li>
+        <li>资金上限 $5,000</li>
+        <li>社区支持</li>
+      </ul>
+    </div>
+    <div class="price highlight">
+      <div class="price-badge">内测限定</div>
+      <div class="price-name">Pro</div>
+      <div class="price-amt"><span class="strike">$99</span> $79<span class="per">/月</span></div>
+      <ul>
+        <li>全部 3 个策略</li>
+        <li>无资金上限</li>
+        <li>24h 工单 + 创始人直通 TG</li>
+        <li>API Key 安全审计报告</li>
+      </ul>
+      <a href="#waitlist" class="btn btn-primary block">预付 $99 锁定 →</a>
+    </div>
+    <div class="price">
+      <div class="price-name">Vault</div>
+      <div class="price-amt">20%<span class="per">业绩分成</span></div>
+      <ul>
+        <li>仅对正收益月份计费</li>
+        <li>亏损月不收</li>
+        <li>专属 RM</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section id="waitlist" class="section waitlist-section">
+  <div class="section-head">
+    <h2>预付 $99 锁定内测名额</h2>
+    <p>100 个名额，售完即止。不合适随时全额退。</p>
+  </div>
+
+  <form id="paid-form" class="form" novalidate>
+    <input type="email" name="email" placeholder="your@email.com" required autocomplete="email">
+    <select name="capital_usd" required>
+      <option value="">交易所现有资金量</option>
+      <option value="5000">$5k 以下</option>
+      <option value="20000">$5k – $20k</option>
+      <option value="50000">$20k – $50k</option>
+      <option value="200000">$50k – $200k</option>
+      <option value="500000">$200k 以上</option>
+    </select>
+    <button type="submit" class="btn btn-primary">下一步 · 跳转 Stripe 付款 →</button>
+  </form>
+  <div id="paid-msg" class="form-msg" aria-live="polite"></div>
+
+  <div id="waitlist-free" class="divider"><span>或者，只是想先观望</span></div>
+
+  <form id="free-form" class="form simple" novalidate>
+    <input type="email" name="email" placeholder="your@email.com" required autocomplete="email">
+    <button type="submit" class="btn btn-ghost">加入 Waitlist</button>
+  </form>
+  <div id="free-msg" class="form-msg" aria-live="polite"></div>
+</section>
+
+<footer>
+  <div>© 2026 ClawEx · 不构成投资建议</div>
+  <div class="foot-links">
+    <a href="https://x.com/clawex_io" target="_blank" rel="noopener">X</a>
+    <a href="mailto:hi@clawex.io">hi@clawex.io</a>
+  </div>
+</footer>
+
+</main>
+
+<script>
+async function submitForm(formId, msgId, source) {
+  const form = document.getElementById(formId);
+  const msg = document.getElementById(msgId);
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    msg.textContent = '提交中…';
+    msg.className = 'form-msg pending';
+    const fd = new FormData(form);
+    const payload = {
+      email: fd.get('email'),
+      source,
+      capital_usd: fd.get('capital_usd') || null,
+    };
+    try {
+      const r = await fetch('/api/signup', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await r.json();
+      if (!data.ok) throw new Error(data.error || 'failed');
+      if (source === 'paid' && data.stripe) {
+        msg.textContent = '✓ 收到，正在跳转 Stripe…';
+        msg.className = 'form-msg ok';
+        setTimeout(() => { window.location.href = data.stripe; }, 600);
+      } else if (source === 'paid') {
+        msg.textContent = '✓ 收到。Stripe 支付链接将通过邮件发送。';
+        msg.className = 'form-msg ok';
+      } else {
+        msg.textContent = data.duplicate ? '✓ 你已经在 waitlist 上了，到日会通知你。' : '✓ 已加入 waitlist，到日通知你。';
+        msg.className = 'form-msg ok';
+      }
+      form.reset();
+    } catch (err) {
+      msg.textContent = '✗ 提交失败：' + err.message + '。请稍后重试或邮件 hi@clawex.io。';
+      msg.className = 'form-msg err';
+    }
+  });
+}
+submitForm('paid-form', 'paid-msg', 'paid');
+submitForm('free-form', 'free-msg', 'free');
+</script>
+</body>
+</html>

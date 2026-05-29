@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" width="420" height="120">
+  <defs>
+    <!-- Background gradient for icon -->
+    <linearGradient id="bgG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1a2c"/>
+      <stop offset="100%" stop-color="#060d18"/>
+    </linearGradient>
+    <!-- Main claw gradient: teal to purple -->
+    <linearGradient id="clawG" x1="0%" y1="0%" x2="20%" y2="100%">
+      <stop offset="0%" stop-color="#00f5c4"/>
+      <stop offset="55%" stop-color="#4dd8ff"/>
+      <stop offset="100%" stop-color="#7c6cf7"/>
+    </linearGradient>
+    <!-- Node gradient -->
+    <linearGradient id="nodeG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f5c4"/>
+      <stop offset="100%" stop-color="#7c6cf7"/>
+    </linearGradient>
+    <!-- Glow filter -->
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowSoft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- Clip to icon bounds -->
+    <clipPath id="iconClip">
+      <rect x="0" y="0" width="120" height="120" rx="26"/>
+    </clipPath>
+  </defs>
+
+  <!-- ===== ICON MARK (120x120) ===== -->
+  <!-- Background -->
+  <rect x="0" y="0" width="120" height="120" rx="26" fill="url(#bgG)"/>
+  <!-- Subtle outer ring -->
+  <rect x="0" y="0" width="120" height="120" rx="26" fill="none" stroke="url(#clawG)" stroke-width="1.5" opacity="0.22"/>
+
+  <!-- Ambient glow orb behind marks -->
+  <ellipse cx="60" cy="62" rx="34" ry="38" fill="#00f5c4" opacity="0.06" filter="url(#glowSoft)"/>
+
+  <!-- ===== THREE CLAW MARKS ===== -->
+  <!-- Each mark leans slightly right (top-left → bottom-right),
+       center mark is taller and thicker = dominant element -->
+  <g clip-path="url(#iconClip)">
+    <!-- Glow halos (painted first, behind) -->
+    <line x1="30" y1="24" x2="36" y2="95" stroke="#00f5c4" stroke-width="22" stroke-linecap="round" opacity="0.07"/>
+    <line x1="58" y1="16" x2="64" y2="104" stroke="#00f5c4" stroke-width="28" stroke-linecap="round" opacity="0.09"/>
+    <line x1="86" y1="24" x2="92" y2="95" stroke="#7c6cf7" stroke-width="22" stroke-linecap="round" opacity="0.07"/>
+
+    <!-- Solid marks -->
+    <line x1="30" y1="24" x2="36" y2="95"  stroke="url(#clawG)" stroke-width="11" stroke-linecap="round" filter="url(#glow)" opacity="0.88"/>
+    <line x1="58" y1="16" x2="64" y2="104" stroke="url(#clawG)" stroke-width="14" stroke-linecap="round" filter="url(#glow)"/>
+    <line x1="86" y1="24" x2="92" y2="95"  stroke="url(#clawG)" stroke-width="11" stroke-linecap="round" filter="url(#glow)" opacity="0.88"/>
+  </g>
+
+  <!-- Circuit nodes at the tops -->
+  <circle cx="30" cy="24" r="4.5" fill="url(#nodeG)" filter="url(#glow)" opacity="0.95"/>
+  <circle cx="58" cy="16" r="5.5" fill="url(#nodeG)" filter="url(#glow)"/>
+  <circle cx="86" cy="24" r="4.5" fill="url(#nodeG)" filter="url(#glow)" opacity="0.95"/>
+  <!-- Connecting circuit line between nodes -->
+  <polyline points="30,24 58,16 86,24" fill="none" stroke="url(#nodeG)" stroke-width="1" opacity="0.35" stroke-dasharray="3,3"/>
+
+  <!-- Bottom energy bar -->
+  <rect x="22" y="108" width="76" height="4" rx="2" fill="url(#clawG)" opacity="0.45"/>
+
+  <!-- ===== WORDMARK ===== -->
+  <!-- "CLAW" -->
+  <text x="140" y="72"
+    font-family="'SF Pro Display', -apple-system, 'Helvetica Neue', sans-serif"
+    font-size="52" font-weight="800" letter-spacing="-1"
+    fill="#ddeaf8">CLAW</text>
+  <!-- "EX" in brand color -->
+  <text x="308" y="72"
+    font-family="'SF Pro Display', -apple-system, 'Helvetica Neue', sans-serif"
+    font-size="52" font-weight="800" letter-spacing="-1"
+    fill="url(#clawG)">EX</text>
+
+  <!-- Tagline -->
+  <text x="140" y="94"
+    font-family="'SF Pro Display', -apple-system, 'Helvetica Neue', sans-serif"
+    font-size="13" font-weight="400" letter-spacing="3"
+    fill="#4a7090">AI TRADING EXCHANGE</text>
+</svg>
