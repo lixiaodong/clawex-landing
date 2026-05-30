@@ -1,49 +1,48 @@
 // ClawEx Phase 0 — landing page server
 // Goal: serve landing page + capture email signups + redirect to Stripe prepay
-// Stack: Express + better-sqlite3 (file lives on Railway persistent volume)
+// Stack: Express + NDJSON file (append-only, no native deps, survives Railway redeploy on volume)
 
 import express from 'express';
-import Database from 'better-sqlite3';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
+import readline from 'node:readline';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
-const DB_PATH = path.join(DATA_DIR, 'signups.db');
+const DATA_FILE = path.join(DATA_DIR, 'signups.ndjson');
 const STRIPE_LINK = process.env.STRIPE_PAYMENT_LINK || ''; // set in Railway env
-const ADMIN_TOKEN = process.env.ADMIN_TOKEN || ''; // gate the /admin/export endpoint
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN || ''; // gates /admin/export
 
-// ensure data dir exists (Railway volume mounts may be empty on first boot)
 fs.mkdirSync(DATA_DIR, { recursive: true });
+if (!fs.existsSync(DATA_FILE)) fs.writeFileSync(DATA_FILE, '');
 
-const db = new Database(DB_PATH);
-db.pragma('journal_mode = WAL');
-db.exec(`
-  CREATE TABLE IF NOT EXISTS signups (
-    id          INTEGER PRIMARY KEY AUTOINCREMENT,
-    email       TEXT NOT NULL,
-    source      TEXT,
-    capital_usd INTEGER,
-    user_agent  TEXT,
-    ip          TEXT,
-    created_at  TEXT DEFAULT (datetime('now'))
-  );
-  CREATE UNIQUE INDEX IF NOT EXISTS idx_signups_email ON signups(email);
-`);
+// in-memory email set for O(1) dedup; rebuilt at boot from NDJSON
+const seenEmails = new Set();
+async function loadEmails() {
+  const rl = readline.createInterface({ input: fs.createReadStream(DATA_FILE), crlfDelay: Infinity });
+  for await (const line of rl) {
+    if (!line.trim()) continue;
+    try { const r = JSON.parse(line); if (r.email) seenEmails.add(r.email); } catch {}
+  }
+}
+await loadEmails();
 
 const app = express();
-app.set('trust proxy', 1); // we sit behind Railway's proxy
+app.set('trust proxy', 1);
 app.use(express.json({ limit: '32kb' }));
 app.use(express.urlencoded({ extended: false, limit: '32kb' }));
 
-// --- health ---
 app.get('/healthz', (_req, res) => {
-  res.json({ ok: true, db: fs.existsSync(DB_PATH), stripe: Boolean(STRIPE_LINK) });
+  res.json({
+    ok: true,
+    signups: seenEmails.size,
+    data_file: fs.existsSync(DATA_FILE),
+    stripe: Boolean(STRIPE_LINK),
+  });
 });
 
-// --- email capture ---
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 app.post('/api/signup', (req, res) => {
   const email = String(req.body?.email || '').trim().toLowerCase();
@@ -54,45 +53,49 @@ app.post('/api/signup', (req, res) => {
     return res.status(400).json({ ok: false, error: 'invalid_email' });
   }
 
+  if (seenEmails.has(email)) {
+    return res.json({ ok: true, duplicate: true, stripe: STRIPE_LINK || null });
+  }
+
+  const record = {
+    email,
+    source,
+    capital_usd: capital,
+    user_agent: String(req.headers['user-agent'] || '').slice(0, 256),
+    ip: req.ip,
+    created_at: new Date().toISOString(),
+  };
+
   try {
-    db.prepare(
-      `INSERT INTO signups (email, source, capital_usd, user_agent, ip)
-       VALUES (?, ?, ?, ?, ?)`
-    ).run(
-      email,
-      source,
-      capital,
-      String(req.headers['user-agent'] || '').slice(0, 256),
-      req.ip
-    );
+    fs.appendFileSync(DATA_FILE, JSON.stringify(record) + '\n');
+    seenEmails.add(email);
   } catch (err) {
-    if (String(err.message).includes('UNIQUE')) {
-      // idempotent — treat duplicate as success so we can still send them to Stripe
-      return res.json({ ok: true, duplicate: true, stripe: STRIPE_LINK || null });
-    }
-    console.error('signup insert failed', err);
-    return res.status(500).json({ ok: false, error: 'db_error' });
+    console.error('signup write failed', err);
+    return res.status(500).json({ ok: false, error: 'write_error' });
   }
 
   res.json({ ok: true, stripe: STRIPE_LINK || null });
 });
 
-// --- admin export (CSV) — gated by token ---
 app.get('/admin/export.csv', (req, res) => {
   if (!ADMIN_TOKEN || req.query.token !== ADMIN_TOKEN) {
     return res.status(401).send('unauthorized');
   }
-  const rows = db.prepare('SELECT id,email,source,capital_usd,created_at FROM signups ORDER BY id DESC').all();
   res.type('text/csv');
-  res.send(
-    'id,email,source,capital_usd,created_at\n' +
-      rows.map((r) => `${r.id},${r.email},${r.source ?? ''},${r.capital_usd ?? ''},${r.created_at}`).join('\n')
-  );
+  res.write('email,source,capital_usd,created_at,user_agent,ip\n');
+  const lines = fs.readFileSync(DATA_FILE, 'utf8').split('\n');
+  for (const line of lines) {
+    if (!line.trim()) continue;
+    try {
+      const r = JSON.parse(line);
+      res.write(`${r.email},${r.source ?? ''},${r.capital_usd ?? ''},${r.created_at},"${(r.user_agent ?? '').replace(/"/g, '""')}",${r.ip ?? ''}\n`);
+    } catch {}
+  }
+  res.end();
 });
 
-// --- static (landing page) ---
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h', extensions: ['html'] }));
 
 app.listen(PORT, () => {
-  console.log(`ClawEx landing listening on :${PORT} (db=${DB_PATH}, stripe=${STRIPE_LINK ? 'set' : 'unset'})`);
+  console.log(`ClawEx landing on :${PORT} (data=${DATA_FILE}, signups=${seenEmails.size}, stripe=${STRIPE_LINK ? 'set' : 'unset'})`);
 });
